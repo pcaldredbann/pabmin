@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #050b12;
+  --foreground: #d6f5e3;
+  --circuit-line: rgba(0, 255, 170, 0.16);
+  --circuit-line-strong: rgba(0, 255, 170, 0.3);
+  --circuit-node: rgba(0, 255, 170, 0.55);
 }
 
 @theme inline {
@@ -12,15 +15,53 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-mono), "Courier New", monospace;
+  position: relative;
+  min-height: 100vh;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Circuit board grid + traces */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--circuit-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--circuit-line) 1px, transparent 1px),
+    radial-gradient(circle, var(--circuit-node) 1.5px, transparent 1.6px);
+  background-size: 48px 48px, 48px 48px, 48px 48px;
+  background-position: 0 0, 0 0, 24px 24px;
+  opacity: 0.5;
+}
+
+/* Falling "code" glyphs overlay for extra technical texture */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    100deg,
+    transparent 0,
+    transparent 120px,
+    var(--circuit-line-strong) 120px,
+    transparent 122px,
+    transparent 200px
+  );
+  mix-blend-mode: screen;
+  opacity: 0.4;
+}
+
+#__next,
+main,
+header,
+footer {
+  position: relative;
+  z-index: 1;
 }
